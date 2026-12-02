@@ -1,8 +1,13 @@
 "use strict";
 require("dotenv").config();
 
+const fs = require("fs");
 const http = require("http");
 const config = require("./config");
+
+fs.mkdirSync(config.sessionsDirectory, { recursive: true });
+fs.mkdirSync(config.dataDirectory, { recursive: true });
+
 const sessions = require("./lib/sessionManager");
 const { startTelegram } = require("./lib/telegramBot");
 

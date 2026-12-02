@@ -1,0 +1,14 @@
+services:
+  dave-assistant:
+    build: .
+    container_name: dave-assistant
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Africa/Lagos
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./sessions:/app/sessions
+      - ./data:/app/data

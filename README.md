@@ -10,7 +10,9 @@ WhatsApp AI that replies for you, in your voice, while you're away. Built on Bai
 `.ai on` / `.ai off` is the only command. There is no command that makes the AI talk. It just replies.
 
 ## Hosting (Bothost.net or any Node host)
-- Use **Node 20 or newer**, start command `npm start`, and set the environment variables below.
+Deployed the same way as SYXBUG MD: the repo has a `Dockerfile` (Node 20, `yarn start`, port 3000) and a `docker-compose.yml`. Point the host at this repo and set the environment variables below.
+- Without Docker: Node **20 or newer**, start command `npm start`.
+- Use a **different Telegram bot token** from your Syxbug bot. Two programs can't poll the same bot at once.
 - Keep `sessions/` and `data/` on **persistent storage**. If the host wipes files on every redeploy, you'll have to re-pair and chat memory resets. Point `SESSIONS_DIR` and `DATA_DIR` at the persistent folder if the host gives you one.
 - Run only **one** copy of the bot per paired number.
 
