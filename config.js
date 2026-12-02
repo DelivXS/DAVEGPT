@@ -27,6 +27,13 @@ module.exports = {
 
   groupsEnabled: true,
 
+  // Photos sent ONLY when someone asks for one, as view-once, in private chats.
+  // Comma-separated direct image links in PHOTO_URLS (kept in env so they never sit in a public repo).
+  // One photo per request, in order; each chat gets each photo at most once.
+  photoUrls: String(process.env.PHOTO_URLS || "")
+    .split(/[\s,]+/)
+    .filter((u) => /^https?:\/\//i.test(u)),
+
   reconnectBaseDelayMs: 3000,
   reconnectMaxDelayMs: 60000,
   restoreConcurrency: 3,

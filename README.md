@@ -32,6 +32,7 @@ Needs Node 20+. Variables (see `.env.example`):
 | `TELEGRAM_BOT_TOKEN` | Token from @BotFather |
 | `TELEGRAM_OWNER_ID` | Your Telegram ID (send `/id` to the bot). When set, only you can pair/unpair. **Set this.** |
 | `OPENROUTER_API_KEY` | Key from openrouter.ai/keys |
+| `PHOTO_URLS` | Direct image links, comma-separated. Sent one at a time, **view-once**, only when someone asks for a pic in a private chat. Never sent to a chat that says they're under 18 |
 | `OPENROUTER_MODEL` | Optional. Empty = auto-pick a working free model and fall back to others if one is rate-limited |
 
 Host it somewhere that stays on (VPS, Railway, Render, Termux). Keep the `sessions/` and `data/` folders on persistent storage so you stay paired and chat memory survives.
