@@ -5,9 +5,14 @@ WhatsApp AI that replies for you, in your voice, while you're away. Built on Bai
 ## How it works
 1. In Telegram, open your bot and send `/pair 234xxxxxxxxxx` (your WhatsApp number, country code, digits only).
 2. The bot replies with a pairing code. In WhatsApp: **Linked Devices → Link a Device → Link with phone number instead**, then enter the code.
-3. From that WhatsApp number, send **`.ai on`** to the chat with yourself (or any chat; the confirmation always lands in your own chat). Send **`.ai off`** to stop.
+3. The AI is **ON** as soon as you're paired. From that WhatsApp number, send **`.ai off`** to silence it and **`.ai on`** to bring it back (the confirmation always lands in your own chat).
 
 `.ai on` / `.ai off` is the only command. There is no command that makes the AI talk. It just replies.
+
+## Hosting (Bothost.net or any Node host)
+- Use **Node 20 or newer**, start command `npm start`, and set the environment variables below.
+- Keep `sessions/` and `data/` on **persistent storage**. If the host wipes files on every redeploy, you'll have to re-pair and chat memory resets. Point `SESSIONS_DIR` and `DATA_DIR` at the persistent folder if the host gives you one.
+- Run only **one** copy of the bot per paired number.
 
 ## What the AI does when ON
 - **Private chats:** welcome message first (new chat, and again after 24h of silence), then in-character replies with memory per chat (saved to disk, survives restarts). It keeps conversations going.
