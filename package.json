@@ -6,7 +6,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "check": "node --check index.js && node --check lib/sessionManager.js && node --check lib/aiHandler.js && node --check lib/openrouter.js && node --check lib/telegramBot.js && node --check lib/store.js"
+    "check": "node --check index.js && node --check lib/sessionManager.js && node --check lib/aiHandler.js && node --check lib/openrouter.js && node --check lib/voice.js && node --check lib/telegramBot.js && node --check lib/store.js"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -15,6 +15,7 @@
     "@hapi/boom": "^10.0.1",
     "@whiskeysockets/baileys": "7.0.0-rc14",
     "dotenv": "^16.4.7",
+    "google-tts-api": "^2.0.2",
     "pino": "^9.6.0",
     "telegraf": "^4.16.3"
   }
