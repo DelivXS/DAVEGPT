@@ -13,6 +13,13 @@ WhatsApp AI that chats as Dave: nonchalant, sharp, roasts hard. Built on Baileys
 | `.ai on` / `.ai off` | Everything on or off |
 | `.gc on` / `.gc off` | Switch **the group you type it in** on or off. Every group is separate and starts **OFF** |
 | `.voice on` / `.voice off` | Voice notes on or off |
+| `.status` | Quick status report (sent to your own chat) |
+| `.tagall <text>` | Tags every member of the group you type it in |
+| `.gc mute` / `.gc unmute` | Only admins can send / everyone can send (needs admin) |
+| `.gc antilink on` / `off` | Deletes links from non-admins and warns them (needs admin). Off by default |
+| `.gc welcome on` / `off` | Welcomes new members with a tag (on by default in active groups) |
+| `.gc stats` | Top talkers in the group since the bot started |
+| `.gc` | Shows that group's settings |
 
 Confirmations always land in your own chat, so nobody else sees them. There is no command that makes the AI talk: it just replies.
 
@@ -21,6 +28,9 @@ Confirmations always land in your own chat, so nobody else sees them. There is n
 - **Voice notes:** sends a short reply as a voice note when someone asks for one, and now and then on its own (`VOICE_CHANCE`).
 - **Photos:** sends your photos view-once, only when someone asks (`PHOTO_URLS`).
 - **Groups (when `.gc on`):** answers when tagged or replied to, jumps into conversations by tagging the person who spoke, and wakes the group up with a tagged question or roast after it has been quiet for a few hours (daytime only). It skips serious topics, ignores other bots' commands, and stays quiet while you are talking in that chat yourself.
+- **Toasting:** flirting and asking for a picture only happen in private chats with someone who has said they're 18 or older, and the picture is asked for at most once and dropped if she declines. If someone's age is unknown it stays friendly and asks her age first. Anyone who says they're under 18 gets friendly chat only. It never asks anyone in a group for a picture.
+- **Personal facts** (`DAVE_FACTS`) are shared only when someone asks.
+- **New members** in an active group get a tagged welcome.
 - **Never reveals** where Dave lives or is from.
 - If someone sincerely asks whether they're talking to a bot, it answers honestly in one short line and carries on. It never claims to be human.
 
@@ -39,6 +49,7 @@ Node 20+, and **ffmpeg** for voice notes (the Dockerfile installs it).
 | `OPENROUTER_API_KEY` | Key from openrouter.ai/keys |
 | `OPENROUTER_MODEL` | Optional. Empty = auto-pick a working free model and fall back to others |
 | `PHOTO_URLS` | Direct image links, comma-separated |
+| `DAVE_FACTS` | Personal facts about Dave, separated by `\|`. Kept in settings, not in this public repo. Shared only when someone asks |
 | `VOICE_CHANCE` | 0 to 1, how often a short reply becomes a voice note (default 0.15) |
 | `VOICE_PITCH` | Voice depth, below 1 = deeper (default 0.82), 1 = untouched |
 | `GROUP_CHAT_CHANCE` | 0 to 1, chance of joining a group conversation uninvited (default 0.25) |
