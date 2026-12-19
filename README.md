@@ -1,11 +1,13 @@
 # Dave Assistant
 
-WhatsApp AI that chats as Dave: nonchalant, sharp, roasts hard. Built on Baileys + OpenRouter (free models), paired through a **Telegram bot**, same flow as SYXBUG MD.
+WhatsApp AI that chats as Dave: nonchalant, sharp, roasts hard. Built on Baileys + OpenRouter (free models), paired from its own **web dashboard** — no Telegram involved.
 
 ## Pairing
-1. In Telegram, send your bot `/pair 234xxxxxxxxxx` (your WhatsApp number, country code, digits only).
-2. It replies with a pairing code. In WhatsApp: **Linked Devices → Link a Device → Link with phone number instead**, then enter the code.
-3. The AI is **ON** straight after pairing.
+1. Open `https://<your-host>/` in a browser (whatever URL Bothost.net gives the deploy).
+2. Enter your `ADMIN_TOKEN` to unlock the dashboard.
+3. Type your WhatsApp number (country code, digits only) and click **Get pairing code**.
+4. In WhatsApp: **Linked Devices → Link a Device → Link with phone number instead**, then enter the code shown.
+5. The AI is **ON** straight after pairing. The same dashboard lists every paired number and lets you unpair one with a click.
 
 ## Commands (type them from your own WhatsApp number)
 | Command | What it does |
@@ -44,8 +46,7 @@ Node 20+, and **ffmpeg** for voice notes (the Dockerfile installs it).
 
 | Variable | What it is |
 |---|---|
-| `TELEGRAM_BOT_TOKEN` | Token from @BotFather |
-| `TELEGRAM_OWNER_ID` | Your Telegram ID (send `/id` to the bot). When set, only you can pair/unpair. **Set this** |
+| `ADMIN_TOKEN` | Password for the pairing dashboard. **Set this** — without it a new one is generated every restart and only printed to your host's logs |
 | `OPENROUTER_API_KEY` | Key from openrouter.ai/keys |
 | `OPENROUTER_MODEL` | Optional. Empty = auto-pick a working free model and fall back to others |
 | `PHOTO_URLS` | Direct image links, comma-separated |
@@ -59,15 +60,17 @@ More tuning (`GROUP_MAX_PER_HOUR`, `REVIVE_AFTER_HOURS`, `REVIVE_FROM_HOUR`, ...
 **Free model limit:** OpenRouter free models allow 50 requests a day (1,000 after buying $10 of credits), reset at 00:00 UTC. Every reply, every group decision and every wake-up uses one request, so lower `GROUP_CHAT_CHANCE` if you stay on 50.
 
 ## Hosting (Bothost.net or any Node host)
-Same deploy as SYXBUG MD: `Dockerfile` (Node 20, ffmpeg, `yarn start`, port 3000) and `docker-compose.yml`.
-- Use a **different Telegram bot token** from your Syxbug bot. Two programs can't poll the same bot.
+`Dockerfile` (Node 20, ffmpeg, `yarn start`, port 3000) and `docker-compose.yml`.
+- Set `ADMIN_TOKEN` in the host's environment settings so the dashboard login survives redeploys.
 - Keep `sessions/` and `data/` on **persistent storage**, or you'll have to re-pair after a redeploy and chat memory resets.
 - Run only one copy of the bot per paired number.
+- Expose port 3000 (or your `PORT`) so you can reach the dashboard; put it behind HTTPS if your host doesn't already.
 
 ## Make it sound like you
 Edit `persona.js`.
 
 ## Security and safety
+- The dashboard at `/` is the only way to pair or unpair a number — anyone with your `ADMIN_TOKEN` can do both, so treat it like a password and don't share the URL casually.
 - **Never commit `.env`**, `sessions/` or `data/` (already ignored).
 - Revoke any token that was ever pasted in a chat or committed, and make a new one.
 - Unofficial WhatsApp libraries carry some ban risk. Unprompted group messages raise it, so keep the limits low and only switch on groups where people are fine with it.

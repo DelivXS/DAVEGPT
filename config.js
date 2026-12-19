@@ -15,6 +15,10 @@ module.exports = {
   dataDirectory: process.env.DATA_DIR || path.join(ROOT, "data"),
   timezone: process.env.TZ || "Africa/Lagos",
 
+  // Required to use the pairing dashboard's API (Authorization: Bearer <token>).
+  // If left empty, index.js generates a one-off token at startup and logs it.
+  adminToken: process.env.ADMIN_TOKEN || "",
+
   openrouterKey: process.env.OPENROUTER_API_KEY || "",
   openrouterModel: process.env.OPENROUTER_MODEL || "", // empty = auto-pick a free model
   maxTokens: 400,

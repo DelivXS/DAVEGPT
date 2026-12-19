@@ -2,14 +2,25 @@
 require("dotenv").config();
 
 const fs = require("fs");
-const http = require("http");
+const crypto = require("crypto");
 const config = require("./config");
 
 fs.mkdirSync(config.sessionsDirectory, { recursive: true });
 fs.mkdirSync(config.dataDirectory, { recursive: true });
 
+if (!config.adminToken) {
+  // No ADMIN_TOKEN set: generate one for this run instead of leaving the
+  // pairing dashboard open to anyone who finds the URL. Set ADMIN_TOKEN
+  // yourself so it stays the same across redeploys.
+  config.adminToken = crypto.randomBytes(18).toString("hex");
+  console.warn(
+    `ADMIN_TOKEN is not set. Generated a temporary one for this run:\n  ${config.adminToken}\n` +
+      "Set ADMIN_TOKEN in your .env so it doesn't change on every restart."
+  );
+}
+
 const sessions = require("./lib/sessionManager");
-const { startTelegram } = require("./lib/telegramBot");
+const { startWebServer } = require("./lib/webServer");
 
 process.on("unhandledRejection", (error) => console.error("[unhandledRejection]", error));
 process.on("uncaughtException", (error) => console.error("[uncaughtException]", error));
@@ -22,19 +33,11 @@ process.on("uncaughtException", (error) => console.error("[uncaughtException]", 
   const restored = await sessions.restoreAll();
   console.log(`Restored sessions: ${restored.length ? restored.join(", ") : "none"}`);
 
-  const bot = startTelegram();
-
-  // Tiny health endpoint so hosts like Railway / Render / Back4app keep the app alive
-  http
-    .createServer((req, res) => {
-      res.writeHead(200, { "content-type": "text/plain" });
-      res.end(`${config.botName} is running\n`);
-    })
-    .listen(config.port, "0.0.0.0");
+  const server = startWebServer();
 
   const stop = () => {
     try {
-      bot?.stop("shutdown");
+      server?.close();
     } catch {}
     process.exit(0);
   };
